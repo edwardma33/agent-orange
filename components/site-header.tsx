@@ -32,6 +32,9 @@ export function SiteHeader() {
           <Link href="/#ports" className="hidden transition-colors hover:text-foreground sm:block">
             Ports
           </Link>
+          <Link href="/#palette" className="hidden transition-colors hover:text-foreground sm:block">
+            Palette
+          </Link>
           <ThemeToggle />
           <a
             href={siteConfig.githubUrl}

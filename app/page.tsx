@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowDownRight, ArrowUpRight, Bot, Check, Command, Download } from "lucide-react";
 import { InstallSkillButton } from "@/components/install-skill-button";
 import { JsonLd } from "@/components/json-ld";
+import { PaletteSection } from "@/components/palette-section";
 import { SiteFooter } from "@/components/site-footer";
 import { GitHubLogo, SiteHeader } from "@/components/site-header";
 import { allPorts } from "@/lib/ports";
@@ -56,9 +57,9 @@ export default function Home() {
             <a href="#ports" className="inline-flex h-11 items-center gap-2 rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90">
               Explore ports <ArrowDownRight className="size-4" aria-hidden="true" />
             </a>
-            <span className="inline-flex h-11 items-center rounded-md border border-border px-3.5 font-mono text-xs text-muted-foreground">
-              light / dark preview
-            </span>
+            <a href="#palette" className="inline-flex h-11 items-center gap-2 rounded-md border border-border px-3.5 font-mono text-xs text-muted-foreground transition-colors hover:border-[var(--agent-orange-focus)] hover:text-foreground">
+              View palette <ArrowDownRight className="size-4" aria-hidden="true" />
+            </a>
           </div>
           <dl className="mt-14 grid max-w-lg grid-cols-3 border-y border-border py-5">
             <div>
@@ -177,6 +178,7 @@ export default function Home() {
         </div>
       </section>
 
+      <PaletteSection />
       <SiteFooter />
     </main>
   );

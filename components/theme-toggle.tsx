@@ -17,9 +17,12 @@ function subscribe(callback: () => void) {
   return () => window.removeEventListener(changeEvent, callback);
 }
 
-export function ThemeToggle() {
-  const theme = useSyncExternalStore(subscribe, getTheme, () => "dark");
+export function usePreviewTheme() {
+  return useSyncExternalStore<Theme>(subscribe, getTheme, () => "dark");
+}
 
+export function ThemeToggle() {
+  const theme = usePreviewTheme();
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
   }, [theme]);

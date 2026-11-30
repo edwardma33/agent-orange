@@ -39,7 +39,7 @@ Use the Agent Orange site as a visual reference, not a layout to copy. Preserve 
 3. If it does not, implement the theme where the platform can consume it: a documented token module, component theme, or app-level stylesheet. State the installation or import path plainly.
 4. Preserve native conventions while applying the shared semantic roles. Do not force website UI patterns into a native editor or terminal.
 
-## Publish a new port
+## List a new port on the site
 
 When the new artifact belongs in this repository, include it in the site:
 
@@ -55,3 +55,9 @@ When the new artifact belongs in this repository, include it in the site:
 - Run `npm run lint` and `npm run build` after changing the website or download route.
 - Visually inspect the website at desktop and narrow widths. Confirm hard corners, typography, neutral surfaces, readable contrast, and sparse orange usage.
 - Keep unrelated working-tree changes untouched.
+
+## Offer a pull request for a new port
+
+1. Finish the port, its applicable site changes, and verification. Summarize the result and let the user review it. If they request changes, finish and verify those changes before returning to review.
+2. Once the user approves the finished port, ask “Would you like me to open a pull request for this port in Agent Orange?” Skip the question if the user has already explicitly asked you to open the PR. Feedback such as “I’m happy with it” approves the port for this step.
+3. After the port is finished and approved and the user has authorized the PR, commit only the port and its related changes on a separate branch, push it, and open the PR against [Agent Orange](https://github.com/edwardma33/agent-orange). Share the PR link. Keep the work local if the user declines or leaves the question unanswered.
