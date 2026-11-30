@@ -2,7 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { buttonVariants } from "@/components/ui/button";
 import { siteConfig } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
 export function GitHubLogo({ className }: { className: string }) {
   return (
@@ -21,29 +23,30 @@ export function GitHubLogo({ className }: { className: string }) {
 export function SiteHeader() {
   return (
     <header className="border-b border-border">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-8">
-        <Link href="/" className="group flex items-center gap-2.5" aria-label="Agent Orange home">
-          <span className="grid size-7 place-items-center rounded-[7px] bg-[var(--agent-orange-focus)] text-[11px] font-black text-[#111111] transition-transform group-hover:-rotate-6">
+      <nav aria-label="Main navigation" className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-4 sm:px-6 lg:px-8">
+        <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="Agent Orange home">
+          <span className="grid size-7 place-items-center bg-[var(--agent-orange-focus)] font-mono text-xs font-bold text-[#111111]" aria-hidden="true">
             AO
           </span>
           <span className="font-heading text-sm font-bold tracking-[-0.02em]">Agent Orange</span>
         </Link>
-        <div className="flex items-center gap-3 text-xs font-medium text-muted-foreground sm:gap-5">
+        <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground sm:gap-5">
           <Link href="/#ports" className="hidden transition-colors hover:text-foreground sm:block">
             Ports
           </Link>
           <Link href="/#palette" className="hidden transition-colors hover:text-foreground sm:block">
             Palette
           </Link>
-          <ThemeToggle />
+          <ThemeToggle compact />
           <a
             href={siteConfig.githubUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-md border border-border px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-foreground transition-colors hover:border-[var(--agent-orange-focus)] hover:text-[var(--agent-orange-focus-text)]"
+            className={cn(buttonVariants({ variant: "outline", size: "lg" }), "w-9 px-0 sm:w-auto sm:px-2.5")}
           >
-            <GitHubLogo className="size-3.5 invert dark:invert-0" /> GitHub
-            <ArrowUpRight className="size-3" aria-hidden="true" />
+            <GitHubLogo className="size-4 invert dark:invert-0" />
+            <span className="sr-only sm:not-sr-only">GitHub</span>
+            <ArrowUpRight className="hidden sm:block" data-icon="inline-end" aria-hidden="true" />
           </a>
         </div>
       </nav>

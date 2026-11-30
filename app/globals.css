@@ -5,6 +5,17 @@
 
 @custom-variant dark (&:is(.dark *));
 
+:root {
+  color-scheme: light;
+  --ring: var(--agent-orange-focus-text);
+}
+
+.dark {
+  color-scheme: dark;
+  --agent-orange-focus-text: var(--agent-orange-focus);
+  --primary-foreground: var(--background);
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -59,5 +70,13 @@
   }
   html {
     @apply font-sans;
+  }
+  :where(a, button):focus-visible {
+    outline: 2px solid var(--agent-orange-focus-text);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
   }
 }

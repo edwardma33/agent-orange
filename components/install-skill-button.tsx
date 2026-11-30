@@ -1,38 +1,49 @@
 "use client";
 
 import { Check, Copy } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
 
 type CopyState = "idle" | "copied" | "unavailable";
 
 export function InstallSkillButton({ command }: { command: string }) {
   const [state, setState] = useState<CopyState>("idle");
 
+  useEffect(() => {
+    if (state !== "copied") return;
+    const timeout = window.setTimeout(() => setState("idle"), 1800);
+    return () => window.clearTimeout(timeout);
+  }, [state]);
+
   async function copyCommand() {
     try {
       await navigator.clipboard.writeText(command);
       setState("copied");
-      window.setTimeout(() => setState("idle"), 1800);
     } catch {
       setState("unavailable");
     }
   }
 
   const copied = state === "copied";
-  const label = copied ? "Copied" : state === "unavailable" ? "Copy failed" : "Copy";
+  const label = copied ? "Copied" : state === "unavailable" ? "Retry copy" : "Copy command";
+  const Icon = copied ? Check : Copy;
 
   return (
-    <div className="flex items-center gap-2">
-      <button
+    <>
+      <Button
         type="button"
+        variant="outline"
+        size="lg"
         onClick={copyCommand}
-        aria-label={state === "unavailable" ? "Clipboard access is unavailable; copy the install command manually" : "Copy install command"}
-        className="inline-flex h-9 items-center gap-1.5 rounded-md bg-primary px-2 text-[10px] font-semibold uppercase tracking-wide text-primary-foreground transition-opacity hover:opacity-90"
+        aria-label={state === "unavailable" ? "Retry copying the install command" : "Copy install command"}
+        className="min-w-29 cursor-pointer"
       >
-        {copied ? <Check className="size-3.5" aria-hidden="true" /> : <Copy className="size-3.5" aria-hidden="true" />}
+        <Icon data-icon="inline-start" aria-hidden="true" />
         {label}
-      </button>
-      <span className="sr-only" aria-live="polite">{copied ? "Install command copied to clipboard." : state === "unavailable" ? "Clipboard access is unavailable. Copy the command shown above manually." : ""}</span>
-    </div>
+      </Button>
+      <span role="status" className={state === "unavailable" ? "basis-full self-center text-xs text-[var(--danger-muted-foreground)]" : "sr-only"}>
+        {copied ? "Install command copied to clipboard." : state === "unavailable" ? "Clipboard unavailable. Select the command to copy it manually." : ""}
+      </span>
+    </>
   );
 }

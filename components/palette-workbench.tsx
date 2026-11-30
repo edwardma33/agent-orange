@@ -1,10 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowDownRight, Check, CircleAlert, Copy } from "lucide-react";
+import { ArrowDown, Check, CircleAlert, Copy } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { usePreviewTheme } from "@/components/theme-toggle";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Select,
   SelectContent,
@@ -101,11 +101,11 @@ export function PaletteWorkbench() {
 
   return (
     <>
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-border pt-4">
+      <div className="mt-7 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-border pt-4 sm:mt-8">
         <p className={cn("text-sm", copyError ? "text-[var(--danger-muted-foreground)]" : "text-muted-foreground")}>
           {copyError ?? "Select a swatch to copy its value."}
         </p>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-2">
           <div className="flex items-center gap-2">
             <label htmlFor="palette-color-format" className="text-xs text-muted-foreground">Color format</label>
             <Select
@@ -128,13 +128,13 @@ export function PaletteWorkbench() {
               </SelectContent>
             </Select>
           </div>
-          <a href="#palette-export" className="inline-flex h-8 items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground">
-            Export <ArrowDownRight className="size-3.5" aria-hidden="true" />
+          <a href="#palette-export" className={buttonVariants({ variant: "ghost", size: "lg" })}>
+            Export <ArrowDown data-icon="inline-end" aria-hidden="true" />
           </a>
         </div>
       </div>
 
-      <div className="mt-5 grid gap-6 lg:grid-cols-[2fr_3fr]">
+      <div className="mt-5 grid gap-5 lg:grid-cols-[2fr_3fr]">
         {groups.map(({ title, colors, columns }) => (
           <div key={title}>
             <h3 className="mb-3 font-mono text-xs font-medium text-foreground">{title}</h3>
@@ -151,7 +151,7 @@ export function PaletteWorkbench() {
                       onClick={() => copy({ kind: "swatch", key, value, label: `${name} color` })}
                       className="flex h-full w-full cursor-pointer flex-col bg-card text-left font-mono text-xs leading-4 transition-colors hover:bg-accent focus-visible:relative focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
                     >
-                      <span aria-hidden="true" className="block h-10 w-full shrink-0 border-b border-border" style={{ backgroundColor: hex }} />
+                      <span aria-hidden="true" className="block h-9 w-full shrink-0 border-b border-border" style={{ backgroundColor: hex }} />
                       <span className="flex w-full items-start justify-between gap-1.5 px-2.5 pt-2">
                         <span className="min-w-0 wrap-anywhere text-foreground">{name}</span>
                         <CopyIcon aria-hidden="true" className={cn(
@@ -160,7 +160,7 @@ export function PaletteWorkbench() {
                           status === "failed" && "text-[var(--danger-muted-foreground)]",
                         )} />
                       </span>
-                      <code data-color-value className="mt-1 w-full px-2.5 pb-2.5 font-mono text-[11px] wrap-anywhere text-muted-foreground select-text">{value}</code>
+                      <code data-color-value className="mt-1 w-full px-2.5 pb-2.5 font-mono text-xs wrap-anywhere text-muted-foreground select-text">{value}</code>
                     </button>
                   </li>
                 );
@@ -170,10 +170,10 @@ export function PaletteWorkbench() {
         ))}
       </div>
 
-      <div id="palette-export" className="mt-10 scroll-mt-6 border-t border-border pt-6">
+      <div id="palette-export" className="mt-8 scroll-mt-6 border-t border-border pt-6">
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
           <h3 className="font-heading text-xl font-semibold tracking-tight text-foreground">Export palette</h3>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Select
               items={exportFormats}
               value={exportFormat.value}
@@ -204,6 +204,7 @@ export function PaletteWorkbench() {
             <Button
               type="button"
               variant="outline"
+              size="lg"
               className="min-w-26 cursor-pointer"
               onClick={() => copy({ kind: "export", key: exportKey, value: snippet, label: `the ${modeLabel.toLowerCase()} palette` })}
             >
@@ -216,7 +217,7 @@ export function PaletteWorkbench() {
           <p className="mt-3 text-sm text-[var(--danger-muted-foreground)]">{exportFeedback.message}</p>
         )}
         <div className="mt-4 min-w-0 border border-border bg-card">
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-border px-3 py-2 font-mono text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-border px-4 py-3 font-mono text-xs">
             <span className="text-foreground">{exportFormat.filename}</span>
             <span className="text-muted-foreground">{modeLabel} palette · {colors.length} colors · {colorFormat.label}</span>
           </div>
@@ -224,7 +225,7 @@ export function PaletteWorkbench() {
             key={exportKey}
             tabIndex={0}
             aria-label={`${exportFormat.label} preview`}
-            className="max-h-72 overflow-auto px-3 py-3 font-mono text-xs leading-5 wrap-anywhere whitespace-pre-wrap text-foreground selection:bg-accent selection:text-accent-foreground [tab-size:4] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring sm:px-4 sm:wrap-normal sm:whitespace-pre"
+            className="max-h-72 overflow-auto px-4 py-4 font-mono text-xs leading-6 wrap-anywhere whitespace-pre-wrap text-foreground [tab-size:4] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring sm:wrap-normal sm:whitespace-pre"
           ><code>{snippet}</code></pre>
         </div>
       </div>

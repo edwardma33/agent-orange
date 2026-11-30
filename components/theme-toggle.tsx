@@ -1,12 +1,17 @@
 "use client";
 
 import { Moon, Sun } from "lucide-react";
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useId, useSyncExternalStore } from "react";
+import { cn } from "@/lib/utils";
 
 type Theme = "light" | "dark";
 
 const storageKey = "agent-orange-preview-theme";
 const changeEvent = "agent-orange-theme-change";
+const options = [
+  { value: "light", label: "Light", Icon: Sun },
+  { value: "dark", label: "Dark", Icon: Moon },
+] satisfies { value: Theme; label: string; Icon: typeof Sun }[];
 
 function getTheme(): Theme {
   return window.localStorage.getItem(storageKey) === "light" ? "light" : "dark";
@@ -21,34 +26,40 @@ export function usePreviewTheme() {
   return useSyncExternalStore<Theme>(subscribe, getTheme, () => "dark");
 }
 
-export function ThemeToggle() {
+export function ThemeToggle({ compact = false }: { compact?: boolean }) {
   const theme = usePreviewTheme();
+  const name = useId();
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
   }, [theme]);
 
-  function toggleTheme() {
-    const nextTheme: Theme = theme === "dark" ? "light" : "dark";
-    window.localStorage.setItem(storageKey, nextTheme);
+  function setTheme(value: Theme) {
+    window.localStorage.setItem(storageKey, value);
     window.dispatchEvent(new Event(changeEvent));
   }
 
-  const isDark = theme === "dark";
-
   return (
-    <button
-      type="button"
-      onClick={toggleTheme}
-      aria-label={`Switch to ${isDark ? "light" : "dark"} preview`}
-      title={`Switch to ${isDark ? "light" : "dark"} preview`}
-      className="inline-flex h-8 items-center gap-1 rounded-md border border-border bg-card p-1 font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground transition-colors hover:border-[var(--agent-orange-focus)] hover:text-foreground"
-    >
-      <span className={`inline-flex h-6 items-center gap-1 rounded px-1.5 transition-colors ${!isDark ? "bg-accent text-foreground" : ""}`}>
-        <Sun className="size-3" aria-hidden="true" /> Light
-      </span>
-      <span className={`inline-flex h-6 items-center gap-1 rounded px-1.5 transition-colors ${isDark ? "bg-accent text-foreground" : ""}`}>
-        <Moon className="size-3" aria-hidden="true" /> Dark
-      </span>
-    </button>
+    <fieldset className="inline-flex shrink-0 border border-border bg-card">
+      <legend className="sr-only">Preview theme</legend>
+      {options.map(({ value, label, Icon }) => (
+        <label key={value} className="relative cursor-pointer">
+          <input
+            type="radio"
+            name={name}
+            value={value}
+            checked={theme === value}
+            onChange={() => setTheme(value)}
+            className="peer sr-only"
+          />
+          <span className={cn(
+            "flex h-8.5 items-center justify-center gap-1.5 px-2.5 text-xs text-muted-foreground transition-colors hover:text-foreground peer-checked:bg-accent peer-checked:text-foreground peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-[var(--agent-orange-focus-text)]",
+            compact && "w-8.5 px-0 sm:w-auto sm:px-2.5",
+          )}>
+            <Icon className="size-3.5" aria-hidden="true" />
+            <span className={compact ? "sr-only sm:not-sr-only" : undefined}>{label}</span>
+          </span>
+        </label>
+      ))}
+    </fieldset>
   );
 }
