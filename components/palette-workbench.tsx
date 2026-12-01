@@ -88,8 +88,8 @@ export function PaletteWorkbench() {
   const modeLabel = dark ? "Dark" : "Light";
   const colors = getPaletteColors(theme, colorFormat.value);
   const groups = [
-    { title: "Surfaces & text", colors: colors.filter(({ neutral }) => neutral), columns: "lg:grid-cols-2" },
-    { title: "Focus & semantic colors", colors: colors.filter(({ neutral }) => !neutral), columns: "lg:grid-cols-3" },
+    { title: "Surfaces & text", colors: colors.filter(({ neutral }) => neutral) },
+    { title: "Focus & semantic colors", colors: colors.filter(({ neutral }) => !neutral) },
   ];
   const colorKey = `${theme}:${colorFormat.value}:`;
   const exportKey = `${colorKey}${exportFormat.value}`;
@@ -134,11 +134,11 @@ export function PaletteWorkbench() {
         </div>
       </div>
 
-      <div className="mt-5 grid gap-5 lg:grid-cols-[2fr_3fr]">
-        {groups.map(({ title, colors, columns }) => (
+      <div className="mt-5 grid gap-5">
+        {groups.map(({ title, colors }) => (
           <div key={title}>
             <h3 className="mb-3 font-mono text-xs font-medium text-foreground">{title}</h3>
-            <ul role="list" className={cn("grid grid-cols-2 gap-px p-px sm:grid-cols-4", columns)}>
+            <ul role="list" className="grid grid-cols-2 gap-px p-px sm:grid-cols-4">
               {colors.map(({ name, hex, value }) => {
                 const key = `${colorKey}${name}`;
                 const status = swatchFeedback?.key === key ? swatchFeedback.status : null;

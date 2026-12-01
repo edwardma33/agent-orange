@@ -1,0 +1,35 @@
+@media (prefers-reduced-motion: no-preference) and (min-width: 21rem) {
+  .tagline {
+    --typing: 850ms steps(17, end) 120ms both;
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .tagline > span {
+    display: block;
+    animation: type-text var(--typing);
+  }
+
+  .tagline::after {
+    position: absolute;
+    inset: 0.15em 0;
+    border-inline-start: 2px solid var(--agent-orange-focus);
+    pointer-events: none;
+    content: "";
+    animation: move-caret var(--typing), hide-caret 120ms ease-out 1.07s forwards;
+  }
+
+  @keyframes type-text {
+    from { clip-path: inset(-0.1em 100% -0.1em 0); }
+    to { clip-path: inset(-0.1em 0); }
+  }
+
+  @keyframes move-caret {
+    to { transform: translateX(100%); }
+  }
+
+  @keyframes hide-caret {
+    to { opacity: 0; }
+  }
+}

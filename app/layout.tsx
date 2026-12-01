@@ -65,7 +65,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={cn("h-full", "dark", "antialiased", geistSans.variable, geistMono.variable, "font-sans", inter.variable, jetbrainsMonoHeading.variable)}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full">
+        <div className="mx-auto flex min-h-screen w-full max-w-[768px] flex-col border-x border-border">
+          {children}
+        </div>
+      </body>
     </html>
   );
 }

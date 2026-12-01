@@ -7,7 +7,7 @@ import { siteConfig } from "@/lib/site";
 export function PaletteSection() {
   return (
     <section id="palette" aria-labelledby="palette-heading" className="scroll-mt-6 border-y border-border">
-      <div className="mx-auto max-w-7xl px-5 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+      <div className="px-5 py-14 sm:px-8 sm:py-16">
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
           <div>
             <h2 id="palette-heading" className="font-heading text-3xl font-semibold tracking-[-0.04em] text-foreground sm:text-4xl">Palette</h2>

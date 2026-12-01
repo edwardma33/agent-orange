@@ -32,12 +32,12 @@ export function PortPage({ port }: { port: Port }) {
   };
 
   return (
-    <main className="min-h-screen overflow-hidden bg-background text-foreground selection:bg-[var(--agent-orange-focus)] selection:text-primary-foreground">
+    <main className="selection:bg-[var(--agent-orange-focus)] selection:text-primary-foreground">
       <JsonLd data={breadcrumbJsonLd} />
       <SiteHeader />
 
       <article>
-        <section className="mx-auto grid max-w-7xl gap-12 px-6 py-16 lg:grid-cols-[1.08fr_0.92fr] lg:gap-20 lg:px-8 lg:py-24">
+        <section className="grid gap-10 px-5 py-14 sm:px-8 sm:py-16">
           <div>
             <Link
               href="/#ports"
@@ -49,7 +49,7 @@ export function PortPage({ port }: { port: Port }) {
               <span className="size-1.5 rounded-full bg-[var(--agent-orange-focus)]" />
               {port.kind} / {port.format}
             </p>
-            <h1 className="mt-5 max-w-3xl font-heading text-4xl font-semibold leading-[1.02] tracking-[-0.05em] text-foreground sm:text-5xl lg:text-6xl">
+            <h1 className="mt-5 font-heading text-4xl font-semibold leading-[1.02] tracking-[-0.04em] text-foreground sm:text-5xl">
               {isSkill ? "Agent Orange coding agent skill." : `Agent Orange for ${port.name}.`}
             </h1>
             <p className="mt-7 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
@@ -57,7 +57,7 @@ export function PortPage({ port }: { port: Port }) {
             </p>
           </div>
 
-          <aside className="self-end border border-border bg-card p-5 sm:p-6" aria-label={`${port.name} artifact details`}>
+          <aside className="min-w-0 border border-border bg-card p-5 sm:p-6" aria-label={`${port.name} artifact details`}>
             <div className="flex items-start justify-between">
               <div className="grid size-12 place-items-center border border-border bg-background">
                 {port.logo ? (
@@ -106,7 +106,7 @@ export function PortPage({ port }: { port: Port }) {
                 </div>
               </div>
             ) : port.downloadPath ? (
-              <div className="mt-5 flex items-center justify-between gap-4">
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
                 <SourceLink port={port} />
                 <div className="flex gap-2">
                   <a
@@ -128,7 +128,7 @@ export function PortPage({ port }: { port: Port }) {
         </section>
 
         <section className="border-y border-border bg-secondary">
-          <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 lg:grid-cols-[0.78fr_1.22fr] lg:gap-20 lg:px-8 lg:py-20">
+          <div className="grid gap-8 px-5 py-14 sm:px-8 sm:py-16">
             <div>
               <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--agent-orange-focus-text)]">
                 Coverage
@@ -151,7 +151,7 @@ export function PortPage({ port }: { port: Port }) {
           </div>
         </section>
 
-        <section className="mx-auto max-w-7xl px-6 py-16 lg:px-8 lg:py-24">
+        <section className="px-5 py-14 sm:px-8 sm:py-16">
           <div className="max-w-2xl">
             <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--agent-orange-focus-text)]">
               Installation
@@ -160,9 +160,9 @@ export function PortPage({ port }: { port: Port }) {
               Put it on your surface.
             </h2>
           </div>
-          <div className="mt-10 grid gap-5 lg:grid-cols-2">
+          <div className="mt-10 grid gap-5 sm:grid-cols-2">
             {port.installSteps.map((step, index) => (
-              <section key={step.title} className="border border-border bg-card p-5 sm:p-6">
+              <section key={step.title} className="min-w-0 border border-border bg-card p-5 sm:p-6">
                 <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
                   Step {String(index + 1).padStart(2, "0")}
                 </p>
@@ -181,7 +181,7 @@ export function PortPage({ port }: { port: Port }) {
         </section>
 
         <section className="border-t border-border bg-secondary">
-          <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
+          <div className="px-5 py-14 sm:px-8 sm:py-16">
             <div className="flex items-end justify-between gap-6">
               <div>
                 <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
@@ -198,7 +198,7 @@ export function PortPage({ port }: { port: Port }) {
                 View all
               </Link>
             </div>
-            <div className="mt-8 grid gap-px border border-border bg-border md:grid-cols-3">
+            <div className="mt-8 grid gap-px border border-border bg-border sm:grid-cols-3">
               {relatedPorts.map((related) => (
                 <Link
                   key={related.slug}

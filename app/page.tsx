@@ -11,6 +11,7 @@ import { skillPort, themePorts } from "@/lib/ports";
 import { absoluteUrl, siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import tokens from "@/themes/agent_orange.tokens.json";
+import styles from "./hero-tagline.module.css";
 
 const homepageJsonLd = {
   "@context": "https://schema.org",
@@ -56,11 +57,15 @@ export default function Home() {
       <SiteHeader />
 
       <main>
-        <section aria-labelledby="hero-heading" className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1.2fr_1fr] lg:gap-16 lg:px-8 lg:py-24">
+        <section aria-labelledby="hero-heading" className="grid min-w-0 gap-10 px-5 py-14 sm:px-8 sm:py-16">
           <div>
-            <h1 id="hero-heading" className="font-heading text-[clamp(1.75rem,8.2vw,2.5rem)] font-semibold leading-[1.08] tracking-[-0.04em] sm:text-[clamp(2.5rem,5vw,4rem)]">
+            <h1 id="hero-heading" className="font-heading text-[clamp(1.75rem,8.2vw,2.5rem)] font-semibold leading-[1.08] tracking-[-0.04em] sm:text-5xl">
               Agent Orange
-              <span className="block">Built for signal.</span>
+              <span className="block">
+                <span className={styles.tagline}>
+                  <span>Built for signal.</span>
+                </span>
+              </span>
             </h1>
             <p className="mt-5 max-w-lg text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
               Near-black developer themes for Alacritty, Neovim, Warp, Shadcn/UI, Expo, and ChatGPT Desktop. Orange marks focus while quiet semantic color keeps changes, warnings, and errors easy to read.
@@ -104,13 +109,13 @@ export default function Home() {
         </section>
 
         <section id="ports" aria-labelledby="ports-heading" className="scroll-mt-6 border-t border-border bg-secondary/40">
-          <div className="mx-auto max-w-7xl px-5 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+          <div className="px-5 py-14 sm:px-8 sm:py-16">
             <h2 id="ports-heading" className="font-heading text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">Theme ports</h2>
             <p className="mt-3 text-sm leading-6 text-muted-foreground sm:text-base">
               Each port follows the same quiet foundation, expressed through its platform&apos;s native conventions.
             </p>
 
-            <div className="mt-7 grid gap-3 sm:mt-8 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+            <div className="mt-7 grid gap-3 sm:mt-8 sm:grid-cols-2 sm:gap-4">
               {themePorts.map((port) => (
                 <article key={port.slug} className="flex min-w-0 flex-col border border-border bg-card p-4 sm:p-5">
                   <div className="flex items-center justify-between gap-3">
@@ -153,7 +158,7 @@ export default function Home() {
             </div>
 
             {skillPort.installCommand && (
-              <article className="mt-3 grid items-center gap-4 border border-border bg-card p-4 sm:mt-4 sm:p-5 lg:grid-cols-2 lg:gap-8">
+              <article className="mt-3 grid gap-4 border border-border bg-card p-4 sm:mt-4 sm:p-5">
                 <div>
                   <h3 className="font-heading text-xl font-semibold tracking-tight">
                     <Link href={skillPort.pagePath} className="group inline-flex items-center gap-2 transition-colors hover:text-[var(--agent-orange-focus-text)]">
@@ -163,8 +168,8 @@ export default function Home() {
                   </h3>
                   <p className="mt-2 text-sm leading-6 text-muted-foreground">{skillPort.description}</p>
                 </div>
-                <div className="flex min-w-0 flex-wrap items-stretch gap-2 lg:justify-end">
-                  <code className="min-w-0 grow border border-border bg-background px-3 py-2 font-mono text-xs leading-5 wrap-anywhere lg:grow-0">{skillPort.installCommand}</code>
+                <div className="flex min-w-0 flex-wrap items-stretch gap-2">
+                  <code className="min-w-0 grow border border-border bg-background px-3 py-2 font-mono text-xs leading-5 wrap-anywhere">{skillPort.installCommand}</code>
                   <a href={skillPort.sourceHref} target="_blank" rel="noreferrer" className={buttonVariants({ variant: "outline", size: "icon-lg" })} aria-label="View Agent Orange Skill source on GitHub">
                     <GitHubLogo className="size-4 invert dark:invert-0" />
                   </a>

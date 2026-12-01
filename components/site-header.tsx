@@ -23,7 +23,7 @@ export function GitHubLogo({ className }: { className: string }) {
 export function SiteHeader() {
   return (
     <header className="border-b border-border">
-      <nav aria-label="Main navigation" className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-4 sm:px-6 lg:px-8">
+      <nav aria-label="Main navigation" className="flex items-center justify-between gap-3 px-5 py-4 sm:px-8">
         <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="Agent Orange home">
           <span className="grid size-7 place-items-center bg-[var(--agent-orange-focus)] font-mono text-xs font-bold text-[#111111]" aria-hidden="true">
             AO
