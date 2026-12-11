@@ -5,6 +5,24 @@ const lightValues = ["base", "foreground", "focus", "focusText", "danger", "succ
 
 const checks = [
   {
+    file: "themes/ghostty/agent_orange",
+    values: ["base", "foreground", "selection", "focus", "danger", "success", "warning", "info", "member", "type"],
+  },
+  {
+    file: "themes/ghostty/agent_orange_light",
+    values: ["base", "foreground", "selection", "focus", "danger", "success", "warning", "info", "member", "type"],
+    palette: "light",
+  },
+  {
+    file: "themes/codex/agent-orange.tmTheme",
+    values: ["base", "foreground", "selection", "focus", "danger", "success", "warning", "infoBright", "member", "type"],
+  },
+  {
+    file: "themes/codex/agent-orange-light.tmTheme",
+    values: ["base", "foreground", "selection", "focus", "focusText", "dangerBright", "successBright", "warningBright", "info", "member"],
+    palette: "light",
+  },
+  {
     file: "themes/alacritty/agent_orange_light.toml",
     values: ["base", "foreground", "focus", "danger", "success", "warning", "info", "member", "type"],
     palette: "light",

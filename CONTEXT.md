@@ -39,6 +39,8 @@ Avoid calling it neon, cyberpunk, retro, cozy, or aggressively orange. Do not us
 
 ## Current artifacts
 
+- `themes/ghostty/agent_orange` and `themes/ghostty/agent_orange_light` are Ghostty terminal themes that also import into Rex.
+- `themes/codex/agent-orange.tmTheme` and `themes/codex/agent-orange-light.tmTheme` are syntax themes for the Codex CLI.
 - `themes/alacritty/agent_orange.toml` and `themes/alacritty/agent_orange_light.toml` are the Alacritty TOML terminal themes.
 - `themes/warp/agent_orange.yml` is the canonical Warp theme and ANSI palette.
 - `themes/nvim/agent_orange.lua` is the Neovim colorscheme implementation.

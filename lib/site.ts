@@ -9,7 +9,7 @@ export const siteConfig = {
   url: normalizeSiteUrl(process.env.SITE_URL),
   title: "Agent Orange — Developer Themes for Alacritty, Neovim & More",
   description:
-    "A near-black developer theme for Alacritty, Neovim, Warp, Shadcn/UI, Expo, and ChatGPT Desktop, with orange focus and quiet semantic color.",
+    "Near-black developer themes for Ghostty, Rex, Codex TUI, and more, with orange focus and quiet semantic color.",
   githubUrl: "https://github.com/edwardma33/agent-orange",
   githubProfileUrl: "https://github.com/edwardma33",
 };

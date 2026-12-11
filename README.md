@@ -90,6 +90,20 @@ import = ["themes/agent_orange.toml"]
 
 Replace the filename with `agent_orange_light.toml` to use the light variant.
 
+### Ghostty and Rex
+
+Copy `themes/ghostty/agent_orange` and `themes/ghostty/agent_orange_light` to `~/.config/ghostty/themes/` or `$XDG_CONFIG_HOME/ghostty/themes/` if you set `XDG_CONFIG_HOME`. Add this line to Ghostty's configuration and reload it to follow your system appearance.
+
+```ini
+theme = light:agent_orange_light,dark:agent_orange
+```
+
+In Rex, open **Settings → Themes → Import Theme** and choose the same theme files. Select each under its matching appearance.
+
+### Codex TUI
+
+Copy both files from `themes/codex/` to `~/.codex/themes/` or `$CODEX_HOME/themes/` if you set `CODEX_HOME`. Open a new Codex CLI session and use `/theme` to preview and select a syntax theme.
+
 ### Expo / React Native
 
 Copy `themes/expo/agent-orange.js` (dark) or `themes/expo/agent-orange-light.js` (light) into your app’s theme directory, then import its shared colors or ready-to-use styles:
@@ -126,6 +140,8 @@ Use semver Git tags (for example, `v0.1.0`) when publishing stable theme version
 ## Theme sources
 
 - `themes/agent_orange.tokens.json` — shared palette contract
+- `themes/ghostty/` — Ghostty and Rex terminal themes
+- `themes/codex/` — Codex CLI syntax themes
 - `themes/alacritty/agent_orange.toml` — Alacritty terminal theme
 - `themes/alacritty/agent_orange_light.toml` — Alacritty light terminal theme
 - `themes/warp/agent_orange.yml` — Warp terminal theme

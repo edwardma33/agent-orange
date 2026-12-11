@@ -30,6 +30,89 @@ const githubUrl = siteConfig.githubUrl;
 
 export const themePorts: Port[] = [
   {
+    slug: "ghostty",
+    name: "Ghostty",
+    kind: "Terminal",
+    description:
+      "Native light and dark terminal palettes that also import into Rex.",
+    introduction:
+      "Agent Orange for Ghostty gives terminal output a restrained ANSI palette, an orange cursor, and neutral selection colors. Use the same files in Rex through its theme importer.",
+    filePath: "agent_orange",
+    format: "Ghostty theme",
+    pagePath: "/themes/ghostty",
+    downloadPath: "/api/themes/ghostty",
+    sourceHref: `${githubUrl}/blob/main/themes/ghostty/agent_orange`,
+    logo: "/ghostty.svg",
+    modes: true,
+    seoTitle: "Ghostty and Rex Terminal Theme",
+    seoDescription:
+      "Download light and dark Agent Orange themes for Ghostty and Rex, with an orange cursor and a complete ANSI palette.",
+    features: [
+      "Complete normal and bright ANSI palette",
+      "Orange cursor and neutral selection colors",
+      "Matching light and dark variants",
+      "Direct import into Rex",
+    ],
+    installSteps: [
+      {
+        title: "Install in Ghostty",
+        description:
+          "Copy both files into Ghostty's themes directory. If you set XDG_CONFIG_HOME, use that in place of ~/.config.",
+        code: `mkdir -p ~/.config/ghostty/themes
+cp /path/to/agent-orange/themes/ghostty/agent_orange{,_light} ~/.config/ghostty/themes/`,
+      },
+      {
+        title: "Select the theme",
+        description:
+          "Add this line to your Ghostty configuration and reload it to follow your system appearance.",
+        code: `theme = light:agent_orange_light,dark:agent_orange`,
+      },
+      {
+        title: "Import into Rex",
+        description:
+          "Open Settings → Themes → Import Theme. Choose the downloaded Ghostty file, then select it under the matching Light Mode or Dark Mode setting.",
+      },
+    ],
+  },
+  {
+    slug: "codex-tui",
+    name: "Codex TUI",
+    kind: "Terminal",
+    description:
+      "Light and dark syntax themes for code and diffs in the Codex CLI.",
+    introduction:
+      "Agent Orange for Codex TUI colors syntax and diffs using the shared light and dark palettes. Run Codex in Ghostty or Rex with the matching Agent Orange terminal theme for coordinated background, cursor, and ANSI colors.",
+    filePath: "agent-orange.tmTheme",
+    format: "TextMate theme",
+    pagePath: "/themes/codex-tui",
+    downloadPath: "/api/themes/codex-tui",
+    sourceHref: `${githubUrl}/blob/main/themes/codex/agent-orange.tmTheme`,
+    logo: "/codex.svg",
+    modes: true,
+    seoTitle: "Codex TUI Syntax Theme",
+    seoDescription:
+      "Install light or dark Agent Orange TextMate syntax themes for code blocks and diffs in the Codex terminal interface.",
+    features: [
+      "Semantic colors for code and diffs",
+      "Preview through the Codex /theme picker",
+      "Matching light and dark variants",
+    ],
+    installSteps: [
+      {
+        title: "Copy the syntax themes",
+        description:
+          "Place both .tmTheme files in the themes directory under your Codex home. If you set CODEX_HOME, use that in place of ~/.codex.",
+        code: `mkdir -p ~/.codex/themes
+cp /path/to/agent-orange/themes/codex/agent-orange{,-light}.tmTheme ~/.codex/themes/`,
+      },
+      {
+        title: "Preview and select a theme",
+        description:
+          "Start a fresh Codex CLI session and use /theme to preview and select a variant.",
+      },
+    ],
+  },
+  {
     slug: "alacritty",
     name: "Alacritty",
     kind: "Terminal",

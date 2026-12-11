@@ -5,6 +5,20 @@ import { NextResponse } from "next/server";
 export const runtime = "nodejs";
 
 const themes = {
+  ghostty: {
+    file: "themes/ghostty/agent_orange",
+    filename: "agent_orange",
+    lightFile: "themes/ghostty/agent_orange_light",
+    lightFilename: "agent_orange_light",
+    contentType: "text/plain; charset=utf-8",
+  },
+  "codex-tui": {
+    file: "themes/codex/agent-orange.tmTheme",
+    filename: "agent-orange.tmTheme",
+    lightFile: "themes/codex/agent-orange-light.tmTheme",
+    lightFilename: "agent-orange-light.tmTheme",
+    contentType: "application/xml; charset=utf-8",
+  },
   alacritty: {
     file: "themes/alacritty/agent_orange.toml",
     filename: "agent_orange.toml",

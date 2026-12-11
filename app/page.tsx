@@ -33,7 +33,7 @@ const homepageJsonLd = {
       codeRepository: siteConfig.githubUrl,
       license: `${siteConfig.githubUrl}/blob/main/LICENSE`,
       programmingLanguage: ["Lua", "CSS", "JavaScript", "TOML", "YAML"],
-      runtimePlatform: ["Alacritty", "Neovim", "Warp", "Shadcn/UI", "Expo", "ChatGPT Desktop"],
+      runtimePlatform: [...themePorts.map((port) => port.name), "Rex"],
       isAccessibleForFree: true,
     },
   ],
@@ -68,7 +68,7 @@ export default function Home() {
               </span>
             </h1>
             <p className="mt-5 max-w-lg text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
-              Near-black developer themes for Alacritty, Neovim, Warp, Shadcn/UI, Expo, and ChatGPT Desktop. Orange marks focus while quiet semantic color keeps changes, warnings, and errors easy to read.
+              Near-black developer themes for your terminal, editor, and apps. Orange marks focus while quiet semantic color keeps changes, warnings, and errors easy to read.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-2.5">
               <a href="#ports" className={cn(buttonVariants({ size: "lg" }), "h-11 px-4 text-sm")}>
