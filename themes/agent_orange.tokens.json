@@ -1,7 +1,7 @@
 {
   "$schema": "https://agentorange.dev/theme-tokens/v1",
   "name": "Agent Orange",
-  "description": "Platform-neutral color roles for the Agent Orange theme family.",
+  "description": "Platform-neutral color roles for the Agent Orange theme family. light is the shared light palette. light-soft is the Neovim light editor palette.",
   "color": {
     "base": "#111111",
     "surface": "#161616",
@@ -44,6 +44,28 @@
     "infoBright": "#2c4f80",
     "member": "#7953a3",
     "type": "#197b75"
+  },
+  "light-soft": {
+    "base": "#f8f7f5",
+    "surface": "#ffffff",
+    "selection": "#f1e8df",
+    "line": "#e6e1db",
+    "muted": "#68625b",
+    "dim": "#7e7870",
+    "foreground": "#25221f",
+    "bright": "#111111",
+    "focus": "#ff6b00",
+    "focusText": "#a94200",
+    "danger": "#9f374a",
+    "dangerBright": "#9f374a",
+    "success": "#126442",
+    "successBright": "#126442",
+    "warning": "#7a5100",
+    "warningBright": "#7a5100",
+    "info": "#3b6399",
+    "infoBright": "#2c4f80",
+    "member": "#7953a3",
+    "type": "#176d67"
   },
   "role": {
     "focus": "focus",

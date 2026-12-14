@@ -67,24 +67,45 @@ local light = {
   info_bg = "#e6eef8",
   success_bg = "#e1f1e9",
   hint_bg = "#e3f1f0",
-  -- Body-sized editor inks. #ff6b00 stays the focus fill.
-  focus_text = "#a94200",
-  comment = "#68625b",
-  gutter = "#7e7870",
-  type_text = "#176d67",
+}
+
+-- light-soft in themes/agent_orange.tokens.json. Editor text reads this palette.
+local light_soft = {
+  base = "#f8f7f5",
+  surface = "#ffffff",
+  selection = "#f1e8df",
+  line = "#e6e1db",
+  muted = "#68625b",
+  dim = "#7e7870",
+  foreground = "#25221f",
+  bright = "#111111",
+  focus = "#ff6b00",
+  focusText = "#a94200",
+  danger = "#9f374a",
+  dangerBright = "#9f374a",
+  success = "#126442",
+  successBright = "#126442",
+  warning = "#7a5100",
+  warningBright = "#7a5100",
+  info = "#3b6399",
+  infoBright = "#2c4f80",
+  member = "#7953a3",
+  type = "#176d67",
 }
 
 local c = variant == "light" and light or dark
+local soft = light_soft
 
--- Light text steps off the fill orange and the pale semantic inks. Dark keeps one ink per role.
-local keyword_fg = variant == "light" and c.focus_text or c.orange
-local comment_fg = variant == "light" and c.comment or c.muted
-local gutter_fg = variant == "light" and c.gutter or c.dim
-local string_fg = variant == "light" and c.green_bright or c.green
-local number_fg = variant == "light" and c.amber_bright or c.amber
-local type_fg = variant == "light" and c.type_text or c.cyan
-local error_fg = variant == "light" and c.red_bright or c.red
-local cursor_fg = variant == "light" and c.bright or c.bg
+-- Light editor text comes from light-soft. #ff6b00 stays the focus fill. Dark keeps one ink per role.
+local focus_fill = variant == "light" and soft.focus or c.orange
+local keyword_fg = variant == "light" and soft.focusText or c.orange
+local comment_fg = variant == "light" and soft.muted or c.muted
+local gutter_fg = variant == "light" and soft.dim or c.dim
+local string_fg = variant == "light" and soft.success or c.green
+local number_fg = variant == "light" and soft.warning or c.amber
+local type_fg = variant == "light" and soft.type or c.cyan
+local error_fg = variant == "light" and soft.danger or c.red
+local cursor_fg = variant == "light" and soft.bright or c.bg
 
 local function hi(group, opts)
   vim.api.nvim_set_hl(0, group, opts)
@@ -113,12 +134,12 @@ hi("PmenuKind", { fg = c.cyan, bg = c.surface })
 hi("PmenuExtra", { fg = c.muted, bg = c.surface })
 hi("Visual", { bg = c.selection })
 hi("Search", { fg = c.bg, bg = c.amber })
-hi("IncSearch", { fg = cursor_fg, bg = c.orange, bold = true })
+hi("IncSearch", { fg = cursor_fg, bg = focus_fill, bold = true })
 hi("MatchParen", { fg = keyword_fg, bold = true })
 hi("NonText", { fg = c.dim })
 hi("Whitespace", { fg = c.dim })
 hi("EndOfBuffer", { fg = c.bg })
-hi("Cursor", { fg = cursor_fg, bg = c.orange })
+hi("Cursor", { fg = cursor_fg, bg = focus_fill })
 hi("Directory", { fg = c.blue })
 hi("Title", { fg = keyword_fg, bold = true })
 hi("Question", { fg = c.green })
@@ -261,8 +282,8 @@ hi("GitSignsDeleteLn", { bg = c.danger_bg })
 hi("TelescopeNormal", { fg = c.fg, bg = c.surface })
 hi("TelescopeBorder", { fg = c.dim, bg = c.surface })
 hi("TelescopePromptNormal", { fg = c.fg, bg = c.selection })
-hi("TelescopePromptBorder", { fg = c.orange, bg = c.selection })
-hi("TelescopePromptTitle", { fg = cursor_fg, bg = c.orange, bold = true })
+hi("TelescopePromptBorder", { fg = focus_fill, bg = c.selection })
+hi("TelescopePromptTitle", { fg = cursor_fg, bg = focus_fill, bold = true })
 hi("TelescopePreviewTitle", { fg = c.fg, bg = c.line })
 hi("TelescopeResultsTitle", { fg = c.fg, bg = c.line })
 hi("TelescopeSelection", { fg = c.bright, bg = c.selection, bold = true })

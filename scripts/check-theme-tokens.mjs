@@ -50,6 +50,11 @@ const checks = [
     palette: "light",
   },
   {
+    file: "themes/nvim/agent_orange.lua",
+    values: ["base", "foreground", "bright", "focus", "focusText", "muted", "dim", "danger", "success", "warning", "info", "member", "type"],
+    palette: "light-soft",
+  },
+  {
     file: "themes/shadcn/agent_orange.css",
     values: ["focus", "danger", "success", "warning", "info", "member", "type"],
   },
