@@ -3,6 +3,7 @@
     --typing: 850ms steps(17, end) 120ms both;
     position: relative;
     display: inline-block;
+    overflow: clip;
     white-space: nowrap;
   }
 
@@ -13,8 +14,11 @@
 
   .tagline::after {
     position: absolute;
-    inset: 0.15em 0;
-    border-inline-start: 2px solid var(--agent-orange-focus);
+    top: 0.15em;
+    bottom: 0.15em;
+    left: 0;
+    width: 2px;
+    background: var(--agent-orange-focus);
     pointer-events: none;
     content: "";
     animation: move-caret var(--typing), hide-caret 120ms ease-out 1.07s forwards;
@@ -26,7 +30,7 @@
   }
 
   @keyframes move-caret {
-    to { transform: translateX(100%); }
+    to { left: calc(100% - 2px); }
   }
 
   @keyframes hide-caret {
