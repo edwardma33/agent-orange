@@ -15,7 +15,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { colorFormats, getPaletteColors } from "@/lib/palette-colors";
+import { colorFormats, getPaletteColors, paletteModes } from "@/lib/palette-colors";
 import { exportFormats } from "@/lib/palette-exports";
 import { cn } from "@/lib/utils";
 
@@ -85,7 +85,7 @@ export function PaletteWorkbench() {
   }
 
   const dark = theme === "dark";
-  const modeLabel = dark ? "Dark" : "Light";
+  const modeLabel = paletteModes.find((mode) => mode.value === theme)?.label ?? "Dark";
   const colors = getPaletteColors(theme, colorFormat.value);
   const groups = [
     { title: "Surfaces & text", colors: colors.filter(({ neutral }) => neutral) },

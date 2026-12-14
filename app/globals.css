@@ -4,6 +4,7 @@
 @import "../themes/shadcn/agent_orange.css";
 
 @custom-variant dark (&:is(.dark *));
+@custom-variant light-soft (&:is([data-palette="light-soft"] *));
 
 :root {
   color-scheme: light;
