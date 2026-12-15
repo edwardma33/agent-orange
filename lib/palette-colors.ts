@@ -10,9 +10,21 @@ export const colorFormats = [
 ] as const;
 
 type ColorFormat = (typeof colorFormats)[number]["value"];
-type ColorTokens = typeof tokens.color | typeof tokens.light;
+type ColorTokens = typeof tokens.color | typeof tokens.light | typeof tokens["light-soft"];
 
-const paletteTokens = { dark: tokens.color, light: tokens.light };
+export const paletteModes = [
+  { value: "light", label: "Light" },
+  { value: "light-soft", label: "Light-soft" },
+  { value: "dark", label: "Dark" },
+] as const;
+
+export type PaletteMode = (typeof paletteModes)[number]["value"];
+
+const paletteTokens: Record<PaletteMode, Record<string, string>> = {
+  dark: tokens.color,
+  light: tokens.light,
+  "light-soft": tokens["light-soft"],
+};
 
 const neutralColors = new Set<string>([
   "base", "surface", "selection", "line", "muted", "dim", "foreground", "bright",
@@ -73,7 +85,7 @@ function formatColor(hex: string, format: ColorFormat) {
   return `oklch(${lightness} ${round(Math.hypot(a, labB), 5)} ${round((degrees + 360) % 360) % 360})`;
 }
 
-export function getPaletteColors(theme: keyof typeof paletteTokens, format: ColorFormat) {
+export function getPaletteColors(theme: PaletteMode, format: ColorFormat) {
   return Object.entries(paletteTokens[theme]).map(([name, hex]) => ({
     name,
     hex,
