@@ -50,6 +50,15 @@ const checks = [
     palette: "light",
   },
   {
+    file: "themes/obsidian/theme.css",
+    values: ["base", "surface", "foreground", "focus", "selection", "danger", "success", "warning", "info", "member", "type"],
+  },
+  {
+    file: "themes/obsidian/theme.css",
+    values: [...lightValues, "surface", "selection"],
+    palette: "light",
+  },
+  {
     file: "themes/shadcn/agent_orange.css",
     values: ["focus", "danger", "success", "warning", "info", "member", "type"],
   },

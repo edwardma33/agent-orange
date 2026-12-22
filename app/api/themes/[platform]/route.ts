@@ -1,6 +1,8 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { zipSync } from "fflate";
 import { NextResponse } from "next/server";
+import obsidianManifest from "@/themes/obsidian/manifest.json";
 
 export const runtime = "nodejs";
 
@@ -62,6 +64,18 @@ const themes = {
 
 export async function GET(_request: Request, context: RouteContext<"/api/themes/[platform]">) {
   const { platform } = await context.params;
+  if (platform === "obsidian") {
+    const directory = join(process.cwd(), "themes/obsidian");
+    const [manifest, css] = await Promise.all([
+      readFile(join(directory, "manifest.json")),
+      readFile(join(directory, "theme.css")),
+    ]);
+    const archive = zipSync({
+      [obsidianManifest.name]: { "manifest.json": manifest, "theme.css": css },
+    });
+    return attachment(archive, "agent_orange.zip", "application/zip");
+  }
+
   const theme = themes[platform as keyof typeof themes];
 
   if (!theme) {
@@ -90,10 +104,14 @@ export async function GET(_request: Request, context: RouteContext<"/api/themes/
     contents = `/* Agent Orange for shadcn/ui — ${mode} */\n:root {${match[1]}\n}\n`;
   }
 
+  return attachment(contents, filename, theme.contentType);
+}
+
+function attachment(contents: BodyInit, filename: string, contentType: string) {
   return new NextResponse(contents, {
     headers: {
       "Content-Disposition": `attachment; filename=${filename}`,
-      "Content-Type": theme.contentType,
+      "Content-Type": contentType,
       "Cache-Control": "public, max-age=3600",
       "X-Robots-Tag": "noindex",
     },

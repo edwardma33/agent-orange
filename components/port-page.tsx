@@ -109,17 +109,19 @@ export function PortPage({ port }: { port: Port }) {
               <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
                 <SourceLink port={port} />
                 <div className="flex gap-2">
+                  {port.modes !== "bundled" && (
+                    <a
+                      href={`${port.downloadPath}?mode=light`}
+                      className="inline-flex h-10 items-center gap-1.5 border border-border px-3 text-[10px] font-semibold uppercase tracking-wide text-foreground transition-colors hover:border-[var(--agent-orange-focus)]"
+                    >
+                      <Download className="size-3.5" aria-hidden="true" /> Light
+                    </a>
+                  )}
                   <a
-                    href={`${port.downloadPath}?mode=light`}
-                    className="inline-flex h-10 items-center gap-1.5 border border-border px-3 text-[10px] font-semibold uppercase tracking-wide text-foreground transition-colors hover:border-[var(--agent-orange-focus)]"
-                  >
-                    <Download className="size-3.5" aria-hidden="true" /> Light
-                  </a>
-                  <a
-                    href={`${port.downloadPath}?mode=dark`}
+                    href={port.modes === "bundled" ? port.downloadPath : `${port.downloadPath}?mode=dark`}
                     className="inline-flex h-10 items-center gap-1.5 bg-primary px-3 text-[10px] font-semibold uppercase tracking-wide text-primary-foreground transition-opacity hover:opacity-90"
                   >
-                    <Download className="size-3.5" aria-hidden="true" /> Dark
+                    <Download className="size-3.5" aria-hidden="true" /> {port.modes === "bundled" ? "Download ZIP" : "Dark"}
                   </a>
                 </div>
               </div>

@@ -1,0 +1,116 @@
+/* Agent Orange for Obsidian */
+.theme-dark {
+  --color-base-00: #111111;
+  --color-base-05: #161616;
+  --color-base-10: #1a1a1a;
+  --color-base-20: #161616;
+  --color-base-25: #1a1a1a;
+  --color-base-30: #242424;
+  --color-base-35: #4a4a4a;
+  --color-base-40: #737373;
+  --color-base-50: color-mix(in srgb, #737373 75%, #e8e8e8);
+  --color-base-60: color-mix(in srgb, #737373 60%, #e8e8e8);
+  --color-base-70: color-mix(in srgb, #737373 40%, #e8e8e8);
+  --color-base-100: #e8e8e8;
+  --color-red: #d46a78;
+  --color-orange: #e7b34a;
+  --color-yellow: #f2c45c;
+  --color-green: #44c995;
+  --color-blue: #779ecb;
+  --color-cyan: #80d1ca;
+  --color-purple: #c5a1e8;
+  --color-pink: #ec8390;
+  --text-accent: var(--color-accent);
+  --ao-selection: #242424;
+}
+
+.theme-light {
+  --color-base-00: #f8f7f5;
+  --color-base-05: #ffffff;
+  --color-base-10: #ffffff;
+  --color-base-20: #ffffff;
+  --color-base-25: #f1e8df;
+  --color-base-30: #e6e1db;
+  --color-base-35: #a59e96;
+  --color-base-40: #716b64;
+  --color-base-50: #716b64;
+  --color-base-60: color-mix(in srgb, #716b64 80%, #25221f);
+  --color-base-70: color-mix(in srgb, #716b64 60%, #25221f);
+  --color-base-100: #25221f;
+  --color-red: #b94d60;
+  --color-orange: #9a6500;
+  --color-yellow: #7a5100;
+  --color-green: #197a55;
+  --color-blue: #3b6399;
+  --color-cyan: #197b75;
+  --color-purple: #7953a3;
+  --color-pink: #9f374a;
+  --text-accent: #a94200;
+  --ao-selection: #f1e8df;
+}
+
+.theme-dark,
+.theme-light {
+  --font-interface-theme: "Inter";
+  --font-text-theme: "Inter";
+  --font-monospace-theme: "JetBrains Mono";
+  --radius-s: 0;
+  --radius-m: 0;
+  --radius-l: 0;
+  --input-radius: 0;
+  --tag-radius: 0;
+  --tab-radius-active: 0;
+  --input-shadow: none;
+  --input-shadow-hover: none;
+
+  /* Use Obsidian's accent controls for interactive elements. */
+  --accent-h: 25.18;
+  --accent-s: 100%;
+  --accent-l: 50%;
+  --caret-color: #ff6b00;
+  --interactive-accent: var(--color-accent);
+  --interactive-accent-hover: color-mix(in srgb, var(--color-accent) 88%, white);
+  --text-on-accent: #111111;
+  --text-accent-hover: var(--text-accent);
+  --background-modifier-border-focus: var(--color-accent);
+  --background-modifier-hover: var(--ao-selection);
+  --text-selection: var(--ao-selection);
+  --text-highlight-bg: color-mix(in srgb, var(--color-orange) 25%, transparent);
+  --nav-item-background-active: var(--ao-selection);
+  --nav-item-background-selected: var(--ao-selection);
+  --nav-item-color-active: var(--text-accent);
+  --tab-text-color-focused-active-current: var(--text-accent);
+
+  /* Markdown in Live Preview and Reading view. */
+  --link-color: var(--color-blue);
+  --link-external-color: var(--color-cyan);
+  --link-unresolved-color: var(--text-muted);
+  --link-unresolved-decoration-color: var(--text-faint);
+  --link-unresolved-decoration-style: dashed;
+  --link-unresolved-opacity: 1;
+  --tag-color: var(--color-purple);
+  --tag-background: var(--background-primary-alt);
+  --tag-background-hover: var(--ao-selection);
+  --metadata-label-text-color: var(--color-purple);
+  --blockquote-border-color: var(--color-base-35);
+  --embed-border-start: 2px solid var(--blockquote-border-color);
+  --checkbox-color: var(--color-green);
+  --checkbox-color-hover: var(--color-green);
+  --table-header-background: var(--background-primary-alt);
+  --callout-blend-mode: normal;
+  --callout-quote: var(--text-muted);
+
+  --code-comment: var(--text-faint);
+  --code-function: var(--color-blue);
+  --code-keyword: var(--color-cyan);
+  --code-operator: var(--text-muted);
+  --code-property: var(--color-purple);
+  --code-string: var(--color-green);
+  --code-tag: var(--color-blue);
+  --code-value: var(--color-orange);
+}
+
+.callout {
+  background-color: var(--background-primary-alt);
+  border-inline-start: 2px solid var(--callout-color);
+}

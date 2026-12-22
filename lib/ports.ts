@@ -18,7 +18,7 @@ export type Port = {
   downloadPath?: string;
   sourceHref: string;
   logo?: string;
-  modes: boolean;
+  modes: boolean | "bundled";
   installCommand?: string;
   seoTitle: string;
   seoDescription: string;
@@ -193,6 +193,46 @@ vim.cmd.colorscheme("agent_orange")`,
         description:
           "The same Lua source exposes a warm light palette without changing the semantic color roles.",
         code: `vim.cmd.colorscheme("agent_orange_light")`,
+      },
+    ],
+  },
+  {
+    slug: "obsidian",
+    name: "Obsidian",
+    kind: "Editor",
+    description:
+      "One light and dark theme for notes, links, properties, and code blocks.",
+    introduction:
+      "Agent Orange for Obsidian pairs a near-black workspace with a warm light mode. Orange marks the active note and caret, while blue links and purple properties stand out from the text.",
+    filePath: "agent_orange.zip",
+    format: "Obsidian theme",
+    pagePath: "/themes/obsidian",
+    downloadPath: "/api/themes/obsidian",
+    sourceHref: `${githubUrl}/tree/main/themes/obsidian`,
+    logo: "https://cdn.simpleicons.org/obsidian/e8e8e8",
+    modes: "bundled",
+    seoTitle: "Obsidian Theme for Light and Dark Mode",
+    seoDescription:
+      "Download Agent Orange for Obsidian with light and dark modes, an orange caret, and distinct colors for links, callouts, properties, and code.",
+    features: [
+      "Light and dark modes in one theme",
+      "Distinct internal, external, and unresolved links",
+      "Neutral callouts with colored titles and borders",
+      "Purple properties in note metadata and code blocks",
+    ],
+    installSteps: [
+      {
+        title: "Unzip the theme",
+        description:
+          "Extract the ZIP into your vault’s .obsidian/themes/ directory. The Agent Orange folder should contain both files directly.",
+        code: `.obsidian/themes/Agent Orange/
+  manifest.json
+  theme.css`,
+      },
+      {
+        title: "Select Agent Orange",
+        description:
+          "Restart Obsidian 1.13 or later. Open Settings → Appearance → Themes and choose Agent Orange. Use Base color scheme to switch between light and dark.",
       },
     ],
   },

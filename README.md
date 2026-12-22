@@ -51,6 +51,12 @@ if handle then handle:close() end
 vim.cmd.colorscheme(appearance:match("Dark") and "agent_orange" or "agent_orange_light")
 ```
 
+### Obsidian
+
+For Obsidian 1.13 or later, copy the [Obsidian theme folder](themes/obsidian/) into your vault as `.obsidian/themes/Agent Orange/`. If you downloaded the ZIP from the site, extract it into `.obsidian/themes/` instead. Check that `manifest.json` and `theme.css` sit directly inside `Agent Orange/`.
+
+Restart Obsidian, then select **Agent Orange** under **Settings → Appearance → Themes**. Both modes are included. Switch between them under **Base color scheme**.
+
 ### ShadCN
 
 The public repository is also a ShadCN GitHub registry. In an initialized ShadCN project, install the theme with:
@@ -147,6 +153,7 @@ Use semver Git tags (for example, `v0.1.0`) when publishing stable theme version
 - `themes/warp/agent_orange.yml` — Warp terminal theme
 - `themes/warp/agent_orange_light.yml` — Warp light terminal theme
 - `themes/nvim/agent_orange.lua` — Neovim colorscheme implementation
+- `themes/obsidian/` — Obsidian manifest and light/dark CSS theme
 - `themes/shadcn/agent_orange.css` — standalone ShadCN tokens
 - `themes/expo/agent-orange.js` — Expo and React Native StyleSheet
 - `themes/expo/agent-orange-light.js` — Expo and React Native light StyleSheet

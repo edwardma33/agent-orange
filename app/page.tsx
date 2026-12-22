@@ -142,7 +142,11 @@ export default function Home() {
                       <a href={port.sourceHref} target="_blank" rel="noreferrer" className={buttonVariants({ variant: "outline", size: "icon-lg" })} aria-label={`View ${port.name} source on GitHub`}>
                         <GitHubLogo className="size-4 invert dark:invert-0" />
                       </a>
-                      {port.downloadPath && port.modes && (
+                      {port.downloadPath && port.modes === "bundled" ? (
+                        <a href={port.downloadPath} className={downloadClassName} aria-label={`Download ${port.name} theme ZIP`}>
+                          <Download data-icon="inline-start" aria-hidden="true" /> Download ZIP
+                        </a>
+                      ) : port.downloadPath && port.modes && (
                         <div className="flex flex-wrap gap-2">
                           {(["Light", "Dark"] as const).map((mode) => (
                             <a key={mode} href={`${port.downloadPath}?mode=${mode.toLowerCase()}`} className={downloadClassName} aria-label={`Download ${port.name} ${mode.toLowerCase()} theme`}>

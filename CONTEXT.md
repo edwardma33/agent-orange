@@ -44,6 +44,7 @@ Avoid calling it neon, cyberpunk, retro, cozy, or aggressively orange. Do not us
 - `themes/alacritty/agent_orange.toml` and `themes/alacritty/agent_orange_light.toml` are the Alacritty TOML terminal themes.
 - `themes/warp/agent_orange.yml` is the canonical Warp theme and ANSI palette.
 - `themes/nvim/agent_orange.lua` is the Neovim colorscheme implementation.
+- `themes/obsidian/` contains the Obsidian manifest and a single stylesheet for both light and dark modes.
 - `themes/shadcn/agent_orange.css` provides standard Shadcn tokens plus Agent Orange semantic status tokens.
 - `themes/expo/agent-orange.js` provides reusable React Native colors, status colors, and baseline `StyleSheet` rules.
 - `themes/chatgpt/agent_orange_dark.txt` and `themes/chatgpt/agent_orange_light.txt` are import strings for the unified ChatGPT desktop app, covering Chat, Work, and Codex.
