@@ -11,10 +11,10 @@ export function PaletteSection() {
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
           <div>
             <h2 id="palette-heading" className="font-heading text-3xl font-semibold tracking-[-0.04em] text-foreground sm:text-4xl">Palette</h2>
-            <p className="mt-3 text-sm leading-6 text-muted-foreground sm:text-base">The shared color tokens behind every Agent Orange port.</p>
+            <p className="mt-3 text-sm leading-6 text-muted-foreground sm:text-base">Dark, light, and light-soft tokens from the shared palette. Light-soft is the Neovim light editor palette.</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <ThemeToggle />
+            <ThemeToggle variant="palette" />
             <a
               href={`${siteConfig.githubUrl}/blob/main/themes/agent_orange.tokens.json`}
               target="_blank"

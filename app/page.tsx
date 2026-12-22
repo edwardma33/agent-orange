@@ -39,6 +39,8 @@ const homepageJsonLd = {
   ],
 };
 
+type SharedPreviewColor = keyof typeof tokens.color & keyof typeof tokens.light & keyof typeof tokens["light-soft"];
+
 const previewColors = [
   { name: "base", style: "text-foreground" },
   { name: "foreground", style: "text-foreground" },
@@ -46,7 +48,7 @@ const previewColors = [
   { name: "success", style: "text-[var(--agent-orange-success)]" },
   { name: "warning", style: "text-[var(--agent-orange-warning)]" },
   { name: "danger", style: "text-[var(--agent-orange-danger)]" },
-] satisfies { name: keyof typeof tokens.color; style: string }[];
+] satisfies { name: SharedPreviewColor; style: string }[];
 
 const downloadClassName = buttonVariants({ variant: "outline", size: "lg" });
 
@@ -84,7 +86,8 @@ export default function Home() {
             <figcaption className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-border px-4 py-3 font-mono text-xs sm:px-5">
               <span>agent_orange.tokens.json</span>
               <span className="text-muted-foreground">
-                <span className="dark:hidden">Light</span>
+                <span className="hidden light-soft:inline">Light-soft</span>
+                <span className="dark:hidden light-soft:hidden">Light</span>
                 <span className="hidden dark:inline">Dark</span>
                 {" palette"}
               </span>
@@ -96,7 +99,8 @@ export default function Home() {
                   <span key={name}>
                     {"  "}<span className="text-[var(--agent-orange-member)]">&quot;{name}&quot;</span>{": "}
                     <span className={style}>
-                      <span className="dark:hidden">&quot;{tokens.light[name]}&quot;</span>
+                      <span className="hidden light-soft:inline">&quot;{tokens["light-soft"][name]}&quot;</span>
+                      <span className="dark:hidden light-soft:hidden">&quot;{tokens.light[name]}&quot;</span>
                       <span className="hidden dark:inline">&quot;{tokens.color[name]}&quot;</span>
                     </span>
                     {index < previewColors.length - 1 ? ",\n" : "\n"}

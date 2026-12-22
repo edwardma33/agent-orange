@@ -19,6 +19,10 @@ Run `npm run themes:check` after changing a shared value. It verifies that the A
 
 The light mode is warm-neutral rather than stark white: `#f8f7f5` workspace, `#ffffff` raised surfaces, and dark ink. `#ff6b00` remains the focus ring and brand signal. Small primary text and controls use `#a94200` so they remain legible on light surfaces.
 
+## Light-soft palette
+
+`light-soft` is the Neovim light editor palette. It keeps the warm paper, white surfaces, and `#ff6b00` focus fill from `light`. Comments use `#68625b`, the gutter uses `#7e7870`, keyword text uses `#a94200`, and strings, numbers, types, and errors use `#126442`, `#7a5100`, `#176d67`, and `#9f374a`. Cursor and search glyphs use `#111111` on the orange fill. Other ports stay on `light`.
+
 ## ChatGPT Desktop
 
 The ChatGPT Desktop port covers Chat, Work, and Codex. Download the matching `agent_orange_*.txt` file, copy its complete single line, then open **Settings → Appearance** in ChatGPT Desktop and paste it into the Import control for the matching Light or Dark theme row.

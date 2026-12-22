@@ -14,7 +14,7 @@ The intended feeling is focused, technical, calm, and slightly industrial. It sh
 - Semantic colors: mint green is success/addition, muted rose is error/removal, amber is warning/search/constant emphasis, and cool blue/cyan/purple provide code differentiation.
 - Contrast: hierarchy comes first from value (black, gray, soft white); color is a secondary semantic signal. Large areas should remain neutral.
 
-`themes/agent_orange.tokens.json` is the canonical palette contract. When adding another platform, keep the base, foreground, orange accent, and semantic roles aligned with it; `themes/warp/agent_orange.yml` remains the ANSI reference implementation.
+`themes/agent_orange.tokens.json` is the canonical palette contract. `color` is the dark palette, `light` is the shared light palette, and `light-soft` is the Neovim light editor palette: the same warm paper and `#ff6b00` focus fill, with darker inks for comments, the gutter, and code text. When adding another platform, keep the base, foreground, orange accent, and semantic roles aligned with it; `themes/warp/agent_orange.yml` remains the ANSI reference implementation.
 
 ## Theme behavior
 
@@ -43,7 +43,7 @@ Avoid calling it neon, cyberpunk, retro, cozy, or aggressively orange. Do not us
 - `themes/codex/agent-orange.tmTheme` and `themes/codex/agent-orange-light.tmTheme` are syntax themes for the Codex CLI.
 - `themes/alacritty/agent_orange.toml` and `themes/alacritty/agent_orange_light.toml` are the Alacritty TOML terminal themes.
 - `themes/warp/agent_orange.yml` is the canonical Warp theme and ANSI palette.
-- `themes/nvim/agent_orange.lua` is the Neovim colorscheme implementation.
+- `themes/nvim/agent_orange.lua` is the Neovim colorscheme implementation. Its light editor reads `light-soft`.
 - `themes/obsidian/` contains the Obsidian manifest and a single stylesheet for both light and dark modes.
 - `themes/shadcn/agent_orange.css` provides standard Shadcn tokens plus Agent Orange semantic status tokens.
 - `themes/expo/agent-orange.js` provides reusable React Native colors, status colors, and baseline `StyleSheet` rules.
